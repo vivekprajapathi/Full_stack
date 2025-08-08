@@ -1,0 +1,190 @@
+from flask import Flask
+
+app = Flask(__name__)------------> creating route
+@app.route('/')
+def index():---------------------> This is like a homepage 
+    return "Hello, World!"
+
+@app.route('/1')--------------------> this is the product ( 
+def index1():
+    return "Hello, World! this is the first page"
+@app.route('/3)
+def index3():
+    return "flask is running"
+@app.route('/2')
+def inde2():
+    return "Hello, World this is the second page"
+
+
+
+
+
+if __name__ == '__main__':
+    app.run()
+
+
+
+
+
+---------------------------------------------------------------------------------------------------------
+from flask import Flask
+from flask_mysqldb import MySQL 
+app = Flask(__name__)
+app.config['MYSQL_HOST'] = 'localhost'
+app.config['MYSQL_USER'] = 'root'
+app.config['MYSQL_PASSWORD'] = 'roottoor'  
+app.config['MYSQL_DB'] = 'vivek'
+mysql = MySQL(app)    ---------------> passing app data to my sql (MySQL is a variable)
+
+@app.route('/')
+def index():
+    return "Hello, World!"
+
+@app.route('/1')
+def index1():
+    return "Hello, World! this is the first page"
+
+@app.route('/2')
+def inde2():
+    return "Hello, World this is the second page"
+
+
+
+
+
+if __name__ == '__main__':
+    app.run()
+
+
+
+
+-----------------------------------------------------------------------------------------------------------
+from flask import Flask
+from flask_mysqldb import MySQL 
+app = Flask(__name__)
+app.config['MYSQL_HOST'] = 'localhost'
+app.config['MYSQL_USER'] = 'root'
+app.config['MYSQL_PASSWORD'] = 'roottoor'  
+app.config['MYSQL_DB'] = 'vivek'
+mysql = MySQL(app)    
+
+@app.route('/')
+def index():
+    return "Hello, World!"
+
+@app.route('/getdata')
+def getdata():
+    cur = mysql.connection.cursor()----------------------------------------->this is like a pointer it is going to MySQL then select the table Vivek and use all the data in table 
+    cur.execute("SELECT * FROM blog")
+    results = cur.fetchall()
+    cur.close()
+    return jsonify(results)
+
+
+
+
+
+
+
+if __name__ == '__main__':
+    app.run()
+---------------------------------------------------------------------------------------------------------------
+INSTEAD OF HTML WE ARE USING POST MAN 
+FOR INSTANT CHECKING OF DATA UPDATE 
+
+from flask import Flask,jsonify,request;
+from flask_mysqldb import MySQL 
+app = Flask(__name__)
+app.config['MYSQL_HOST'] = 'localhost'
+app.config['MYSQL_USER'] = 'root'
+app.config['MYSQL_PASSWORD'] = 'roottoor'  
+app.config['MYSQL_DB'] = 'vivek'
+mysql = MySQL(app)    
+
+@app.route('/')
+def index():
+    return "Hello, World!"
+
+@app.route('/getdata',methods=['Post'])
+def getdata():
+    title = request.form.get('title')
+    content = request.form.get('content')
+    cur = mysql.connection.cursor()
+    cur.execute("INSERT INTO blog(title, content) VALUES(%s, %s)", (title, content))
+    mysql.connection.commit()
+   
+    cur.close()
+    return "successful"
+
+
+
+
+
+
+
+if __name__ == '__main__':
+    app.run()
+
+
+
+
+
+what anall we did
+
+1 FIRST WE INSTALLED POSTMAN 
+2. SIGNED IN 
+3. WENT TO NEW COLLECTION 
+4. CREATED A NEW COLLECTION NAME AS PRAJAPATHI 
+5. UNDER PRAJAPATHI I GAVE NEW REQUEST 
+6. WENT TO XWWW BLA BLA , AND GAVE THE TITLE AND CONTENT 
+7.FINALLY WE SENT THE REQUEST 
+8. WE GOT A MSG OF SUCCESFUL , BUT THE DATABASE WAS NOT UPADTED BCUX IN OUR ROUTE WE DIDNT DEFINE THE METHOD SO WE CHANGED @app.route('/getdata') TO ------>@app.route('/getdata',methods=['Post'])
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+from flask import Flask,jsonify,request;
+from flask_mysqldb import MySQL 
+app = Flask(__name__)
+app.config['MYSQL_HOST'] = 'localhost'
+app.config['MYSQL_USER'] = 'root'
+app.config['MYSQL_PASSWORD'] = 'roottoor'  
+app.config['MYSQL_DB'] = 'vivek'
+mysql = MySQL(app)    
+
+@app.route('/')
+def index():
+    return "Hello, World!"
+
+@app.route('/getdata',methods=['Post'])
+def getdata():
+    title = request.form.get('title')
+    content = request.form.get('content')
+    print (title, content)
+    cur = mysql.connection.cursor()
+    cur.execute("INSERT INTO blog(title, content) VALUES(%s, %s)", (title, content))
+    mysql.connection.commit()
+   
+    cur.close()
+    return "successful"
+
+@app.route('/deletedata')
+def getdata2():
+    # title = request.form.get('title')
+    # content = request.form.get('content')
+    cur = mysql.connection.cursor()
+    cur.execute("DELETE FROM blog WHERE id<%s", (4,))
+    mysql.connection.commit()
+   
+    cur.close()
+    return "successful"
+
+
+
+
+
+
+
+if __name__ == '__main__':
+    app.run()
+
+
+errors i encountered 
+1. one of the columns was accepting the value while the second column was not 

@@ -1,0 +1,24 @@
+CREATE TABLE blood_bank (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,             -- Donor or requester name
+    role VARCHAR(10) NOT NULL,              -- 'donor' or 'requester'
+    age INT,                                -- Only for donors
+    gender VARCHAR(10),                     -- Only for donors
+    blood_group VARCHAR(5) NOT NULL,        -- A+, B-, O+, etc.
+    quantity INT NOT NULL,                  -- Units donated or requested
+    contact VARCHAR(15),
+    city VARCHAR(50),
+    action_date DATE NOT NULL,              -- Donation or request date
+    
+);
+
+
+API
+
+1> register-- insert
+2> login-- select and verify 
+3> profile_update -- insert
+4> get_donors -- select 
+5> donors_details --select individual donor details 
+6> delete_profile --delete 
+7> toggle_donor --update donor status 
